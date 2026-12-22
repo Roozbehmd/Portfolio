@@ -69,7 +69,9 @@ window.PROJECTS = [
     tags: ['Mobile game', 'iPhone Duo', 'Game Center'],
     filters: ['games'],
     img: 'hungry-flytrap',
-    alt: 'The Hungry Flytrap app icon, a red flytrap face with googly eyes and sharp teeth, on a cream background',
+    alt: 'Three App Store screenshots of Hungry Flytrap: the phone as a hungry mouth, a moody plant, and the Chill or Swarm level picker',
+    full: 'hungry-flytrap-promo',
+    fullAlt: 'Five App Store screenshots of Hungry Flytrap side by side, showing bugs being eaten, combos, the plant and the level picker',
     url: 'https://roozbehmd.github.io/hungryflytrap/',
     cta: 'Visit the game page',
     note: 'iPhone Duo, iPhone & iPad'
@@ -82,7 +84,9 @@ window.PROJECTS = [
     tags: ['Mobile game', 'Narrative', 'iPhone Duo'],
     filters: ['games'],
     img: 'yapple',
-    alt: 'The Yapple app icon, a purple flip phone showing UNKNOWN and a pixel goat, ringing on a dark purple background',
+    alt: 'A ringing purple flip phone showing UNKNOWN and a pixel goat, surrounded by pixel-art caller portraits',
+    full: 'yapple-promo',
+    fullAlt: 'App Store art: Your flip phone is ringing. Who is it? A stranger is calling your iPhone Duo',
     url: 'https://roozbehmd.github.io/yapple/',
     cta: 'Visit the game page',
     note: 'iPhone Duo & every iPhone'
@@ -95,7 +99,9 @@ window.PROJECTS = [
     tags: ['Mobile game', 'Arcade'],
     filters: ['games'],
     img: 'goatastrophe',
-    alt: 'The Goatastrophe app icon, a goat face split between neon cyan and glitching magenta pixels, on a dark grid',
+    alt: 'A neon goat head over a synthwave grid, surrounded by pixel invaders and a bouncing ball',
+    full: 'goatastrophe-promo',
+    fullAlt: 'App Store art: Bend the universe, with three gameplay screens labelled Flat, Deep and Bosses',
     url: 'https://roozbehmd.github.io/goatastrophe/',
     cta: 'Visit the game page',
     note: 'iPhone & iPad'
