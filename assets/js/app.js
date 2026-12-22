@@ -211,12 +211,24 @@
   }
   const chips = $$('.chip', filtersEl || document);
 
+  /* Two-column grid (tablet): if the tiles fill an odd number of cells, the last tile
+     spans the row, so the grid never ends on an empty cell. */
+  function balanceGrid() {
+    const shown = cards.filter((c) => !c.hidden);
+    const filtered = grid.classList.contains('is-filtered');
+    const cells = shown.reduce((n, c) => n + (filtered ? 1 : c.classList.contains('feature') ? 4 : c.classList.contains('wide') ? 2 : 1), 0);
+    cards.forEach((c) => c.classList.remove('span-end'));
+    if (cells % 2 && shown.length) shown[shown.length - 1].classList.add('span-end');
+  }
+  if (grid) balanceGrid();
+
   function applyFilter(id) {
     const run = () => {
       cards.forEach((c) => { c.hidden = id !== 'all' && !c.dataset.filters.split(' ').includes(id); });
       grid.classList.toggle('is-filtered', id !== 'all');
       chips.forEach((ch) => ch.setAttribute('aria-pressed', String(ch.dataset.filter === id)));
       if (countEl) countEl.textContent = cards.filter((c) => !c.hidden).length;
+      balanceGrid();
     };
     if (document.startViewTransition && !reduce) document.startViewTransition(run);
     else run();

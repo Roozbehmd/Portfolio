@@ -62,6 +62,45 @@ window.PROJECTS = [
     layout: 'wide'
   },
   {
+    slug: 'hungry-flytrap',
+    title: 'Hungry Flytrap',
+    client: 'Mobile game · 2026',
+    desc: 'The phone is the plant. Open an iPhone Duo and the inner screen becomes the mouth of a hungry Venus flytrap; fold it halfway shut and the jaws come down on every bug that has landed. On other iPhones and iPad, touch to bite. Five one-minute levels from Chill to Swarm, an Endless mode, Game Center leaderboards and 14 achievements.',
+    tags: ['Mobile game', 'iPhone Duo', 'Game Center'],
+    filters: ['games'],
+    img: 'hungry-flytrap',
+    alt: 'The Hungry Flytrap app icon, a red flytrap face with googly eyes and sharp teeth, on a cream background',
+    url: 'https://roozbehmd.github.io/hungryflytrap/',
+    cta: 'Visit the game page',
+    note: 'iPhone Duo, iPhone & iPad'
+  },
+  {
+    slug: 'yapple',
+    title: 'Yapple: Wrong Number',
+    client: 'Mobile game · 2026',
+    desc: 'Yapple turns an iPhone into a chunky early-2000s flip phone, and then strangers start calling it by mistake. Pick up and someone is already talking, and somewhere in all those wrong numbers is a mystery only you can solve. The keypad works too: spell a word and over 500 numbers pick up. On iPhone Duo, open the phone to answer and snap it shut to hang up.',
+    tags: ['Mobile game', 'Narrative', 'iPhone Duo'],
+    filters: ['games'],
+    img: 'yapple',
+    alt: 'The Yapple app icon, a purple flip phone showing UNKNOWN and a pixel goat, ringing on a dark purple background',
+    url: 'https://roozbehmd.github.io/yapple/',
+    cta: 'Visit the game page',
+    note: 'iPhone Duo & every iPhone'
+  },
+  {
+    slug: 'goatastrophe',
+    title: 'Goatastrophe: The Last Rally',
+    client: 'Mobile game · 2026',
+    desc: 'Pong meets Space Invaders. The Static has swept across Earth and turned everything into data, and one small goat named Nibs, an old rubber ball and a field you can bend are all that stand between it and Earth’s last memory. Bounce the ball, smash the invaders, beat the bosses and recover what was lost.',
+    tags: ['Mobile game', 'Arcade'],
+    filters: ['games'],
+    img: 'goatastrophe',
+    alt: 'The Goatastrophe app icon, a goat face split between neon cyan and glitching magenta pixels, on a dark grid',
+    url: 'https://roozbehmd.github.io/goatastrophe/',
+    cta: 'Visit the game page',
+    note: 'iPhone & iPad'
+  },
+  {
     slug: 'elsewhere-electric',
     title: 'Elsewhere Electric',
     client: 'Stitch Media · 2023–2025',
