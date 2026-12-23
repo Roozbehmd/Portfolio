@@ -1,6 +1,8 @@
 /*
  * Project list for the portfolio.
  * Order here is the order on the page. To add a project, copy one entry and edit it.
+ * After editing, bump the ?v= number on the script and style links in index.html
+ * so browsers load the new list instead of a cached copy.
  *
  *   img      file name (no extension) in assets/img/gallery/web/ (800px and 1600px copies)
  *   full     optional different image for the detail view (fullAlt describes it)
