@@ -163,8 +163,8 @@ window.PROJECTS = [
   {
     slug: 'luminous-trails',
     title: 'Luminous Trails',
-    client: 'Nuit Blanche Toronto 2023',
-    desc: 'An augmented reality experience for Nuit Blanche 2023 that gave the public a canvas to draw and explore virtual trails across an alternate version of downtown Toronto. Visitors became the art: more than 1,500 trails were submitted, and many more people watched the landscape grow.',
+    client: 'Nuit Blanche Toronto 2022',
+    desc: 'An augmented reality experience for Nuit Blanche 2022 that gave the public a canvas to draw and explore virtual trails across an alternate version of downtown Toronto. Visitors became the art: more than 1,500 trails were submitted, and many more people watched the landscape grow.',
     tags: ['AR', 'Geolocation', 'Public art'],
     filters: ['xr'],
     img: 'gallery-1',
