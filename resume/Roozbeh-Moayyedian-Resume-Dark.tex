@@ -1,0 +1,469 @@
+% =========================================================================
+%  Roozbeh Moayyedian: résumé
+%  Compile with pdfLaTeX (Overleaf default). Everything is in this one file.
+%  Look: the portfolio's identity on paper. The name sits in the signature blue
+%  highlight, a faint diamond lattice lights up in the corner, and the work runs
+%  along a timeline rail with diamond nodes.
+% =========================================================================
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[letterpaper,left=0.6in,right=0.6in,top=0.5in,bottom=0.72in,footskip=0.34in]{geometry}
+
+% ---- Type: classic serif for display, clean sans for reading, mono for data
+\usepackage[lining]{ebgaramond}                 % display serif
+\edef\displayfam{\rmdefault}
+\usepackage[sfdefault,semibold,nomath]{inter}    % body sans (default family)
+\usepackage[scale=0.9]{plex-mono}                % labels, dates, links (\ttfamily)
+\usepackage[letterspace=160]{microtype}
+\newcommand{\display}{\fontfamily{\displayfam}\selectfont}
+
+% ---- Color tokens: light by default; set \darktrue for the dark version
+\usepackage{xcolor}
+\newif\ifdark
+\darktrue    % <- change to \darkfalse for the light version
+\ifdark
+  \definecolor{paper}{HTML}{1F2227}    % charcoal page
+  \definecolor{ink}{HTML}{F4ECDF}      % cream titles
+  \definecolor{body}{HTML}{DAD2C4}     % cream running text
+  \definecolor{muted}{HTML}{A59E92}    % warm grey
+  \definecolor{faint}{HTML}{7C776F}
+  \definecolor{rule}{HTML}{3A3F47}     % hairlines
+  \definecolor{signal}{HTML}{58BDF2}   % lighter, more cyan blue
+  \definecolor{glow}{HTML}{5FE0CE}     % the lattice cyan
+  \definecolor{lattice}{HTML}{3B434F}  % resting lattice lines
+  \definecolor{nametext}{HTML}{12151A} % name on the highlight
+  \definecolor{qrbg}{HTML}{F4ECDF}     % QR codes need a light tile to scan
+  \definecolor{qrfg}{HTML}{12151A}
+\else
+  \definecolor{paper}{HTML}{FFFFFF}
+  \definecolor{ink}{HTML}{0B0F17}      % text
+  \definecolor{body}{HTML}{2A3242}     % running text
+  \definecolor{muted}{HTML}{5A6578}    % secondary text
+  \definecolor{faint}{HTML}{98A3B5}    % tertiary text
+  \definecolor{rule}{HTML}{D6DDE8}     % hairlines
+  \definecolor{signal}{HTML}{1B63F2}   % the portfolio blue
+  \definecolor{glow}{HTML}{19B5A5}     % the lattice's cyan, darkened for paper
+  \definecolor{lattice}{HTML}{B4C3DB}  % resting lattice lines
+  \definecolor{nametext}{HTML}{FFFFFF}
+  \definecolor{qrbg}{HTML}{FFFFFF}
+  \definecolor{qrfg}{HTML}{0B0F17}
+\fi
+
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{qrcode}
+\usepackage[hidelinks]{hyperref}
+
+\pagecolor{paper}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\raggedbottom
+\color{body}
+
+% ---- Small helpers ------------------------------------------------------
+\newcommand{\caps}[2][150]{\textls[#1]{\MakeUppercase{#2}}}
+\newcommand{\dia}[1][signal]{\tikz[baseline=-0.62ex]\draw[#1,line width=0.75pt]
+  (0,0.085)--(0.085,0)--(0,-0.085)--(-0.085,0)--cycle;}
+\newcommand{\diafill}[1][signal]{\tikz[baseline=-0.62ex]\fill[#1]
+  (0,0.055)--(0.055,0)--(0,-0.055)--(-0.055,0)--cycle;}
+\newcommand{\sep}{\hspace{0.55em}\diafill[faint]\hspace{0.55em}}
+\newcommand{\dash}{\textendash}
+
+% ---- Section heading: diamond, tracked mono label, hairline to the margin
+\newcommand{\rsection}[1]{%
+  \par\vspace{12pt}\noindent
+  \dia\hspace{7pt}{\ttfamily\fontsize{8.2}{10}\selectfont\color{signal}\caps[220]{#1}}%
+  \hspace{10pt}{\color{rule}\leaders\vrule height 3.3pt depth -2.85pt\hfill}%
+  \par\vspace{9pt}}
+
+% ---- Bullets: small filled diamonds
+\setlist[itemize]{label={\raisebox{0.05em}{\diafill[signal!70]}}, leftmargin=11pt,
+  labelsep=6pt, itemsep=1.4pt, parsep=0pt, topsep=4pt, partopsep=0pt,
+  before={\fontsize{8.4}{11.1}\selectfont\color{body}\raggedright}}
+
+% ---- Project glyphs ------------------------------------------------------
+%  One visual language: diamonds and hairlines, blue for structure, cyan for
+%  the one "lit" detail. Each glyph is drawn in a 1 x 1 unit square.
+\tikzset{
+  pics/dia/.style={code={\draw[pic actions] (0,#1)--(#1,0)--(0,-#1)--(-#1,0)--cycle;}},
+  g/.style={line width=0.7pt, line join=round, line cap=round, draw=signal},
+  gl/.style={line width=0.7pt, line join=round, line cap=round, draw=glow},
+  gf/.style={line width=0.45pt, line join=round, line cap=round, draw=lattice},
+}
+\tikzset{
+  pics/hex/.style={code={\draw[pic actions] (0:#1)--(60:#1)--(120:#1)--(180:#1)--(240:#1)--(300:#1)--cycle;}},
+  pics/tri/.style={code={\draw[pic actions] (90:#1)--(210:#1)--(330:#1)--cycle;}},
+}
+% a leaf (vesica) of half-length #1, drawn around the origin
+\newcommand{\leafpath}[1]{(-#1,0) .. controls (-0.4*#1,0.55*#1) and (0.4*#1,0.55*#1) .. (#1,0) .. controls (0.4*#1,-0.55*#1) and (-0.4*#1,-0.55*#1) .. (-#1,0)}
+\newlength{\glyphsize}\setlength{\glyphsize}{0.56in}
+\newcommand{\glyph}[1]{%
+  \begin{tikzpicture}[x=\glyphsize,y=\glyphsize,baseline=0pt]
+    \useasboundingbox (-0.08,-0.08) rectangle (1.08,1.08);
+    % faint crop marks: a print-designer frame
+    \foreach \x/\y/\sx/\sy in {0/0/1/1, 1/0/-1/1, 0/1/1/-1, 1/1/-1/-1}{
+      \draw[gf] (\x-0.06*\sx,\y) -- (\x+0.07*\sx,\y);
+      \draw[gf] (\x,\y-0.06*\sy) -- (\x,\y+0.07*\sy);}
+    #1
+  \end{tikzpicture}}
+
+% Hayat: a courtyard, the pool at its heart, three structures around it
+\newcommand{\icoHayat}{\glyph{
+  \pic[g] at (0.5,0.5) {dia=0.44};
+  \pic[gl,opacity=0.45] at (0.5,0.5) {dia=0.22};
+  \pic[gl,fill=glow] at (0.5,0.5) {dia=0.1};
+  \pic[g,fill=signal] at (0.5,0.8) {dia=0.05};
+  \pic[g,fill=signal] at (0.2,0.5) {dia=0.05};
+  \pic[g,fill=signal] at (0.8,0.5) {dia=0.05};
+}}
+
+% The Book of Kings: Seven Ascensions: seven arches, the centre one lit (from the key art)
+\newcommand{\icoSeven}{\glyph{% seven arches, the centre one lit (the key art)
+  \draw[gf] (0.04,0.2) -- (0.96,0.2);
+  \foreach \i/\h in {0/0.3, 1/0.36, 2/0.43, 3/0.52, 4/0.43, 5/0.36, 6/0.3}{
+    \pgfmathsetmacro{\x}{0.1+\i*0.133}
+    \pgfmathsetmacro{\t}{0.2+\h}
+    \ifnum\i=3
+      \draw[gl,fill=glow,fill opacity=0.3] (\x-0.05,0.2) -- (\x-0.05,\t-0.09) .. controls (\x-0.05,\t-0.03) and (\x-0.01,\t-0.02) .. (\x,\t) .. controls (\x+0.01,\t-0.02) and (\x+0.05,\t-0.03) .. (\x+0.05,\t-0.09) -- (\x+0.05,0.2);
+    \else
+      \draw[g] (\x-0.05,0.2) -- (\x-0.05,\t-0.09) .. controls (\x-0.05,\t-0.03) and (\x-0.01,\t-0.02) .. (\x,\t) .. controls (\x+0.01,\t-0.02) and (\x+0.05,\t-0.03) .. (\x+0.05,\t-0.09) -- (\x+0.05,0.2);
+    \fi}
+}}
+
+% Destination Ducks & Detour Ducks: a rubber duck, drawn from simple shapes
+\newcommand{\icoDucks}{\glyph{% a rubber duck, drawn from simple shapes
+  \draw[gl] plot[variable=\t,domain=0.04:0.96,samples=40,smooth] (\t,{0.1+0.02*sin(\t*1400)});
+  \draw[g] (0.13,0.44) arc[start angle=180,end angle=360,x radius=0.35,y radius=0.24];
+  \draw[g] (0.13,0.44) -- (0.09,0.58) -- (0.27,0.47) .. controls (0.4,0.52) and (0.5,0.52) .. (0.54,0.57);
+  \draw[g] (0.83,0.44) .. controls (0.83,0.52) and (0.79,0.55) .. (0.75,0.57);
+  \draw[g] (0.64,0.67) circle (0.135);
+  \draw[gl,fill=glow] (0.76,0.71) -- (0.92,0.65) -- (0.76,0.61) -- cycle;
+  \fill[signal] (0.67,0.71) circle (0.018);
+  \draw[g,opacity=0.55] (0.3,0.38) .. controls (0.4,0.28) and (0.55,0.3) .. (0.6,0.38);
+}}
+
+% Stitch Media: a VR headset linked to a flat screen (asymmetric co-op)
+\newcommand{\icoStitch}{\glyph{% a VR headset linked to a flat screen
+  \draw[g,rounded corners=3pt] (0.08,0.5) rectangle (0.62,0.8);
+  \draw[gl] (0.22,0.65) circle (0.07);
+  \draw[gl] (0.48,0.65) circle (0.07);
+  \draw[g,opacity=0.5] (0.08,0.65) -- (0.03,0.65);
+  \draw[gl,dash pattern=on 1.1pt off 1.1pt] (0.5,0.5) .. controls (0.56,0.42) and (0.62,0.44) .. (0.68,0.38);
+  \draw[g] (0.6,0.16) rectangle (0.94,0.38);
+  \draw[g] (0.77,0.16) -- (0.77,0.09);
+  \draw[g] (0.7,0.09) -- (0.84,0.09);
+}}
+
+% WE[AR]: two editions overlapping inside the brackets of the name
+\newcommand{\icoWear}{\glyph{
+  \draw[g] (0.17,0.2) -- (0.07,0.2) -- (0.07,0.8) -- (0.17,0.8);
+  \draw[g] (0.83,0.2) -- (0.93,0.2) -- (0.93,0.8) -- (0.83,0.8);
+  \pic[g] at (0.41,0.5) {dia=0.2};
+  \pic[gl] at (0.59,0.5) {dia=0.2};
+  \pic[gl,fill=glow] at (0.5,0.5) {dia=0.07};
+}}
+
+% Luminous Trails: light trails drawn over a small skyline
+\newcommand{\icoTrails}{\glyph{
+  \foreach \x/\h in {0.1/0.18, 0.22/0.3, 0.34/0.22, 0.62/0.34, 0.76/0.2, 0.88/0.26}{
+    \draw[gf] (\x-0.045,0.06) rectangle (\x+0.045,0.06+\h);}
+  \draw[gl] (0.04,0.42) .. controls (0.35,0.95) and (0.55,0.2) .. (0.94,0.72);
+  \draw[g,opacity=0.75] (0.06,0.62) .. controls (0.4,0.3) and (0.6,1.0) .. (0.92,0.5);
+  \draw[g,opacity=0.4] (0.1,0.82) .. controls (0.45,0.55) and (0.62,0.62) .. (0.9,0.92);
+  \pic[gl,fill=glow] at (0.94,0.72) {dia=0.05};
+}}
+
+% Tweed Grow to Win: a sprout of diamonds
+\newcommand{\icoTweed}{\glyph{
+  \draw[gf] (0.22,0.08) -- (0.78,0.08);
+  \draw[g] (0.5,0.08) -- (0.5,0.74);
+  \draw[g] (0.5,0.34) -- (0.36,0.42);
+  \draw[g] (0.5,0.5) -- (0.64,0.58);
+  \pic[g] at (0.3,0.45) {dia=0.085};
+  \pic[g] at (0.7,0.61) {dia=0.085};
+  \pic[gl,fill=glow] at (0.5,0.83) {dia=0.085};
+}}
+
+% Trinity Bellwoods Cherry Blossoms: five diamond petals, moved by wind
+\newcommand{\icoBlossom}{\glyph{
+  \foreach \a in {90,162,234,306,18}{
+    \draw[g,rotate around={\a:(0.6,0.55)}] (0.6,0.6) -- (0.645,0.71) -- (0.6,0.82) -- (0.555,0.71) -- cycle;}
+  \pic[gl,fill=glow] at (0.6,0.55) {dia=0.045};
+  \draw[gl,opacity=0.8] (0.04,0.34) .. controls (0.2,0.42) and (0.28,0.22) .. (0.44,0.3);
+  \draw[gl,opacity=0.45] (0.08,0.16) .. controls (0.24,0.24) and (0.34,0.06) .. (0.52,0.14);
+}}
+
+% Wonders of the Drifting World: a diamond jellyfish drifting with bubbles
+\newcommand{\icoDrift}{\glyph{
+  \pic[g] at (0.42,0.66) {dia=0.24};
+  \pic[gl,fill=glow,opacity=0.9] at (0.42,0.66) {dia=0.08};
+  \foreach \x/\o in {0.3/0, 0.42/120, 0.54/240}{
+    \draw[g,opacity=0.8] plot[variable=\t,domain=0:0.36,samples=40,smooth]
+      ({\x+0.03*sin(\t*1500+\o)},{0.44-\t});}
+  \pic[gl] at (0.84,0.36) {dia=0.03};
+  \pic[gl,opacity=0.7] at (0.88,0.56) {dia=0.022};
+  \pic[gl,opacity=0.45] at (0.82,0.74) {dia=0.016};
+}}
+
+% Forbidden Sigil: circle and triangle, a sigil
+\newcommand{\icoSigil}{\glyph{% circle and triangle, a sigil
+  \foreach \a in {0,30,...,330}{\draw[gf] ($(0.5,0.5)+(\a:0.44)$) -- ($(0.5,0.5)+(\a:0.48)$);}
+  \draw[g] (0.5,0.5) circle (0.4);
+  \pic[gl] at (0.5,0.5) {tri=0.4};
+  \draw[g,opacity=0.6] (0.5,0.5) circle (0.2);
+  \foreach \a in {90,210,330}{\draw[g,fill=paper] ($(0.5,0.5)+(\a:0.4)$) circle (0.04);}
+  \fill[glow] (0.5,0.5) circle (0.045);
+}}
+
+% Jack and the Beanstalk: the magic bean sprouting
+\newcommand{\icoBeanstalk}{\glyph{% the magic bean sprouting
+  \draw[g,fill=signal,fill opacity=0.15] (0.3,0.3) .. controls (0.27,0.12) and (0.62,0.1) .. (0.66,0.24) .. controls (0.7,0.36) and (0.56,0.36) .. (0.5,0.34) .. controls (0.42,0.32) and (0.34,0.44) .. (0.3,0.3);
+  \draw[gl] (0.5,0.34) .. controls (0.46,0.56) and (0.68,0.6) .. (0.6,0.78) .. controls (0.56,0.86) and (0.48,0.8) .. (0.53,0.74);
+  \begin{scope}[shift={(0.4,0.56)},rotate=30]\draw[gl,fill=glow,fill opacity=0.35] \leafpath{0.07};\end{scope}
+  \foreach \x/\y/\s in {0.2/0.68/1, 0.82/0.5/0.8, 0.8/0.86/0.6}{
+    \draw[gl] (\x-0.04*\s,\y) -- (\x+0.04*\s,\y); \draw[gl] (\x,\y-0.04*\s) -- (\x,\y+0.04*\s);}
+}}
+
+% ---- Timeline entry -----------------------------------------------------
+%  \begin{entry}{Title}{Kind}{Years}{Platform}{Role}{Organisation}{Place}{\glyph} bullets \end{entry}
+\newlength{\metaw}\setlength{\metaw}{1.12in}
+\newlength{\railgap}\setlength{\railgap}{0.14in}
+\newlength{\nodeoff}\setlength{\nodeoff}{\railgap}\addtolength{\nodeoff}{0.3pt}
+\newif\ifcurrent
+
+\newcommand{\railnode}{%
+  \begin{tikzpicture}[overlay,baseline=0pt]
+    \ifcurrent
+      \filldraw[fill=signal,draw=paper,line width=1.2pt]
+        ([xshift=-\nodeoff,yshift=3.7pt]0,0) +(0,3.6pt) -- +(3.6pt,0) -- +(0,-3.6pt) -- +(-3.6pt,0) -- cycle;
+    \else
+      \filldraw[fill=paper,draw=signal,line width=0.8pt]
+        ([xshift=-\nodeoff,yshift=3.7pt]0,0) +(0,3pt) -- +(3pt,0) -- +(0,-3pt) -- +(-3pt,0) -- cycle;
+    \fi
+  \end{tikzpicture}}
+
+\newenvironment{entry}[8]{%
+  \par\nointerlineskip\noindent
+  \begin{minipage}[t]{\metaw}\raggedright
+    {\ttfamily\fontsize{8.3}{10}\selectfont\color{signal}#3}\par\vspace{3.5pt}
+    {\ttfamily\fontsize{6.9}{9.2}\selectfont\color{muted}\caps[90]{#4}}\par
+    {\ttfamily\fontsize{6.9}{9.2}\selectfont\color{faint}\caps[90]{#7}}\par
+    \vspace{9pt}#8%
+  \end{minipage}%
+  \hspace{\railgap}{\color{rule}\vrule width 0.6pt}\hspace{\railgap}%
+  \begin{minipage}[t]{\dimexpr\linewidth-\metaw-2\railgap-0.6pt\relax}
+    \railnode
+    {\display\fontsize{14.2}{16}\selectfont\color{ink}#1}%
+    \if\relax\detokenize{#2}\relax\else
+      {\display\itshape\fontsize{11.4}{13}\selectfont\color{muted}\hspace{0.5em}#2}\fi\par
+    \vspace{2.5pt}
+    {\fontsize{8.3}{11}\selectfont\color{ink}%
+      \if\relax\detokenize{#5}\relax\textbf{#6}\else\textbf{#5}%
+      \if\relax\detokenize{#6}\relax\else{\color{muted}\hspace{0.5em}/\hspace{0.5em}#6}\fi\fi}\par
+    \begin{itemize}
+}{%
+    \end{itemize}
+    \vspace{10pt}
+  \end{minipage}\par}
+
+% ---- Education card
+\newcommand{\edu}[4]{%
+  {\color{signal}\rule{\linewidth}{1.1pt}}\par\vspace{6pt}
+  {\raggedright\hyphenpenalty=10000\display\fontsize{12.2}{14.5}\selectfont\color{ink}#1\par}\vspace{2.5pt}
+  {\fontsize{8.5}{11}\selectfont\color{body}#2}\par\vspace{3pt}
+  {\ttfamily\fontsize{6.9}{9}\selectfont\color{muted}\if\relax\detokenize{#3}\relax\else\caps[90]{#3}\sep\fi\caps[90]{#4}}}
+
+% ---- Diamond lattice in the top-right corner of page one
+\newcommand{\lattice}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \coordinate (O) at (current page.north east);
+    \def\S{0.36}  % spacing in inches
+    \def\R{0.14}  % half-diagonal in inches
+    \foreach \i in {0,...,12}{
+      \foreach \j in {0,...,7}{
+        \foreach \o in {0,1}{
+          \pgfmathsetmacro{\dx}{\i*\S+\o*\S/2}
+          \pgfmathsetmacro{\dy}{\j*\S+\o*\S/2}
+          \pgfmathsetmacro{\fade}{max(0,1-\dx/4.1)*max(0,1-\dy/2.5)}
+          \ifdim\fade pt>0.03pt
+            \draw[lattice,line width=0.55pt,opacity=\fade]
+              ($(O)+(-\dx in,-\dy in)$) +(0,\R in) -- +(\R in,0) -- +(0,-\R in) -- +(-\R in,0) -- cycle;
+          \fi
+        }}}
+    % a few lit diamonds, like the grid on the website
+    \foreach \dx/\dy/\col in {0.54/0.54/signal, 1.08/0.36/glow, 0.36/1.08/signal, 1.62/0.90/glow}{
+      \draw[\col,line width=1.15pt] ($(O)+(-\dx in,-\dy in)$)
+        +(0,\R in) -- +(\R in,0) -- +(0,-\R in) -- +(-\R in,0) -- cycle;
+      \draw[\col,line width=0.6pt,opacity=0.55] ($(O)+(-\dx in,-\dy in)$)
+        +(0,0.5*\R in) -- +(0.5*\R in,0) -- +(0,-0.5*\R in) -- +(-0.5*\R in,0) -- cycle;
+    }
+  \end{tikzpicture}}
+
+% ---- Footer on every page
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\ttfamily\fontsize{6.6}{8}\selectfont\color{faint}\caps[140]{Roozbeh Moayyedian}\sep\caps[140]{Interactive Media Designer \& Developer}}
+\fancyfoot[R]{\ttfamily\fontsize{6.6}{8}\selectfont\color{faint}\caps[140]{www.moayyedian.com}\sep\thepage\,/\,\pageref*{LastPage}}
+
+% =========================================================================
+\begin{document}
+\thispagestyle{fancy}
+\lattice
+
+% ---- Header -------------------------------------------------------------
+\vspace{14pt}
+{\setlength{\fboxsep}{3.5pt}%
+ \colorbox{signal}{\display\fontsize{31}{33}\selectfont\color{nametext}\hspace{2pt}Roozbeh Moayyedian\hspace{2pt}}}\par
+\vspace{10pt}
+{\ttfamily\fontsize{8.6}{10}\selectfont\color{signal}\caps[200]{Interactive Media Designer \& Developer}}\par
+\vspace{6pt}
+{\ttfamily\fontsize{7.6}{10}\selectfont\color{muted}%
+  \href{https://www.linkedin.com/in/roozbeh-m/}{linkedin.com/in/roozbeh-m}\sep
+  \href{https://www.moayyedian.com}{www.moayyedian.com}\sep
+  \href{tel:+16472032955}{+1 (647) 203-2955}}\par
+
+% ---- Artistic statement --------------------------------------------------
+\rsection{Artistic Statement}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\display\itshape\fontsize{17}{21}\selectfont\color{ink}%
+  “I believe that immersion is more than just presence, it’s about interaction.”}\par
+\vspace{9pt}
+\setlength{\columnsep}{0.3in}
+\begin{multicols}{2}
+\fontsize{8.3}{11.2}\selectfont\color{body}\setlength{\parskip}{4pt}\raggedright%
+With a bachelor’s degree in engineering and a master’s in digital media, my work sits at the intersection of technology and artistic expression. My technical background has given me the tools to build immersive, responsive experiences, while my creative training has shaped how I design interactions that engage audiences on a deeper level.
+
+As an interactive media artist and developer, I am passionate about creating works that are not just viewed but experienced. I believe that immersion is more than just presence---it’s about interaction. Every action in an immersive world should trigger a response, making the environment feel alive and dynamic. This principle drives my approach to designing interactive narratives and digital spaces that blur the boundaries between the physical and virtual.
+
+My work has always focused on cultural themes, and I’ve been committed to making the world a canvas where the audience creates the art, not me. One of the most significant moments in my journey was the fantastic engagement I received during Nuit Blanche. The immersive experience led to powerful feedback from audiences, who shared how they felt a strong, personal connection to the media. This feedback reinforced my belief in the power of cultural themes and interactive experiences.
+
+Each project I create is a dialogue between the audience and the artwork. By using technology to craft participatory experiences, I invite users to shape their own stories and connections, offering fresh perspectives and emotional engagement. At its best, interactive media is a space for transformation---where every choice, every movement, and every interaction contributes to a living, breathing world.
+\end{multicols}
+
+% ---- Current work ---------------------------------------------------------
+\rsection{Current Work}
+\currenttrue
+
+\begin{entry}{Hayat: Echoes Through Time}{Interactive Narrative Experience}
+  {2026\,\dash\,2027}{Web (Unity WebGL)}{Creative Director \& Lead Developer}{Personal Project}{Toronto}{\icoHayat}
+  \item Create a browser-based, third-person interactive narrative set in a traditional Persian courtyard, where \textit{hayat} means both “courtyard” and “life” in Farsi.
+  \item Design three explorable structures around a central reflecting pool, each holding a turning point in Iranian history: the fall of the Sasanian Empire, the Mongol invasions, and the 1979 Revolution. Each structure builds itself as visitors approach and falls to ruin as they leave.
+  \item Write a father-and-daughter story that returns in every era, carrying the idea that culture endures through people and everyday life rather than through monuments.
+  \item Build in Unity WebGL to run in any desktop browser with no special hardware, working with consultants in landscape architecture and Farsi theatre for historical and linguistic accuracy.
+\end{entry}
+
+\begin{entry}{The Book of Kings: Seven Ascensions}{Spatial Computing Game}
+  {2026\,\dash\,2027}{Meta Quest}{Founder, Lead Developer \& Creative Director}{Hexon Engineering Inc.}{Toronto}{\icoSeven}
+  \item Bridge classical cultural heritage and content from ancient Iran into an interactive spatial computing medium, translating historical motifs and epic narratives into a cutting-edge immersive digital format.
+  \item Engineer complex mixed-reality interactions, spatial navigation mechanics, and narrative dialogue systems in collaboration with theatrical and linguistic consultants.
+  \item Conceptualize and design a multi-level, story-driven interactive experience featuring seven unique, interconnected levels that seamlessly blend narrative storytelling with the physical mixed-reality environment.
+  \item Build in Unity for Meta Quest 3 passthrough and room scanning: in level one, \textit{The Shadow Serpent}, the player’s own room becomes a moonlit marsh where a serpent hides, seen only in a hand mirror and held at bay with a torch.
+\end{entry}
+
+\begin{entry}{Destination Ducks \& Detour Ducks}{Real-World Social Games}
+  {2026}{iOS / Android}{Co-Founder, Lead Game Developer \& Lead Designer}{Destination Ducks}{Toronto}{\icoDucks}
+  \item Developed the Destination Ducks app in Unity for iOS and Android, serving the cruising-ducks community, where travellers hide small rubber ducks on cruise ships for strangers to find. Each duck carries a digital passport that finders scan, stamp, and extend with photos and new chapters of its journey.
+  \item Designed a living 3D cruise-ship pool deck where each owner’s ducks swim and play, driven by the real time of day and live weather, with offline sighting sync and a library of 233 code-synthesized sound effects.
+  \item Created Detour Ducks, the off-road sister app for iOS and Android: ducks left on trail vehicles ride along on a miniature campground modelled across a 3D dashboard, with feeding, play, and GPS-mapped sightings.
+  \item Built the Unity client against a cloud backend and public website (destinationducks.com) developed with a partner.
+\end{entry}
+
+% ---- Experience ------------------------------------------------------------
+\rsection{Experience}
+\currentfalse
+
+\begin{entry}{Stitch Media}{Virtual Reality Game}
+  {2023\,\dash\,2025}{Meta Quest}{}{Full Time}{Toronto}{\icoStitch}
+  \item Collaborated with a team of artists, designers, and developers to create an asymmetrical VR/Flatscreen video game that immerses players in a narrative-driven world.
+  \item Focused on how the VR experience challenges perceptions of space and interaction, integrating meaningful engagement through interactive storytelling elements.
+  \item Shipped and released the game on the Meta Quest Store in Summer 2025, offering players a unique interactive experience that blends narrative storytelling with immersive environments.
+  \item Played a key role as the Virtual Reality Developer, designing and implementing immersive VR mechanics and interactive elements.
+\end{entry}
+
+\begin{entry}{WE[AR]}{Interactive Augmented Reality Installation}
+  {2023\,\dash\,2024}{iOS/Android}{}{Winter Stations Exhibition}{Toronto}{\icoWear}
+  \item Designed and developed the augmented reality experience for the WE[AR] installation, in collaboration with the Architecture Department at the University of Guelph.
+  \item Focused on creating an immersive AR environment that encouraged personal interaction with the exhibition, connecting visitors to both the artwork and the surrounding space.
+  \item Contributed to two consecutive iterations of the installation: the first in 2023 and the second launching in 2024, both becoming key features of the Winter Stations Exhibition at Woodbine Beach.
+  \item Emphasized the role of augmented reality in deepening the cultural experience and fostering a sense of connection between the audience and the environment.
+\end{entry}
+
+\begin{entry}{Luminous Trails}{Augmented Reality Experience}
+  {2022}{iOS}{}{Nuit Blanche}{Toronto}{\icoTrails}
+  \item Designed and developed the Luminous Trails augmented reality experience, providing the public with a canvas to craft and explore virtual trails in an alternate version of downtown Toronto.
+  \item This community-driven experience was showcased at Nuit Blanche 2022, inviting users to become the art by contributing their own creative trails, making them an integral part of the experience.
+  \item The project was a resounding success, with over 1200 user submissions and countless others viewing the evolving artistic landscape, further enhancing the collective engagement.
+  \item Emphasized the concept of art as a collaborative experience, allowing the audience to actively shape the installation and its narrative, fostering a deeper connection between the public and the artwork.
+\end{entry}
+
+\begin{entry}{Tweed Grow To Win 1 \& 2}{Promotional Games}
+  {2022\,\dash\,2023}{WebGL Unity}{}{Collaboration with Tweed and Bottlecap Media}{Toronto}{\icoTweed}
+  \item Designed and developed web-based promotional games that creatively engaged users with Tweed's products, blending interactive gameplay and narrative storytelling to enhance the brand experience.
+  \item Incorporated fun, challenge, and entertainment, allowing users to connect with the product in a memorable and immersive way, while encouraging engagement through skill-based challenges.
+  \item The games fostered brand loyalty and attracted positive attention from Tweed’s audience, supporting the company’s marketing efforts in an innovative and user-centered manner.
+\end{entry}
+
+\begin{entry}{Trinity Bellwoods Cherry Blossoms}{Interactive Display}
+  {2021}{Installation}{}{Collaboration with BottleCap Media}{Toronto}{\icoBlossom}
+  \item Used Microsoft Kinect to capture users' movements, influencing virtual wind effects on the blossoms, creating a dynamic and personal connection with nature.
+  \item The installation was showcased in Trinity Bellwoods, a vibrant neighborhood in downtown Toronto, attracting significant public attention and engagement.
+  \item Fostered a strong sense of community by inviting people to interact with the installation, blending technology and nature to create a unique and collaborative experience for all visitors.
+\end{entry}
+
+\begin{entry}{Wonders of the Drifting World}{VR Experience}
+  {2020\,\dash\,2021}{Oculus Quest}{}{Collaboration with Convivial Studio}{Düsseldorf}{\icoDrift}
+  \item Collaborated with D\"usseldorf-based Convivial Studio, the Aquarium of the Pacific, and marine biologist Christian Sardet to translate high-resolution scientific footage into an immersive VR exhibition.
+  \item Engineered the virtual reality adaptation of the physical exhibition, translating Christian Sardet's high-resolution macro footage into a fully spatialized, interactive 3D environment.
+  \item Designed a responsive underwater ecosystem that immersed audiences within dynamic marine life, successfully merging scientific visualization with high-impact digital art.
+\end{entry}
+
+\begin{entry}{Forbidden Sigil}{Boardgame Companion App}
+  {2021}{iOS/Android}{}{Red Right Hand Publishing Inc.}{Toronto}{\icoSigil}
+  \item Designed and developed an innovative companion app for the “Forbidden Sigil” board game, seamlessly blending interactive storytelling with the physical board game to elevate player immersion.
+  \item Created a dynamic interactive narrative that evolves based on players' decisions and in-game progress, adding depth, replayability, and a personalized experience to the game.
+  \item Developed a range of unique playable characters, each with distinct attributes and abilities, offering diverse strategic options and enabling players to customize their experience.
+  \item The app integrated with the physical board game, enhancing player engagement by merging digital and analog experiences in a seamless, innovative way.
+\end{entry}
+
+\begin{entry}{Jack and the Beanstalk}{AR Interactive Storybook}
+  {2020}{AR / Mobile}{}{Independent Project --- Designer \& Developer}{}{\icoBeanstalk}
+  \item Designed and developed an augmented reality children’s book adaptation of “Jack and the Beanstalk,” featuring playful animations, interactable characters, and interactive storylines for an immersive, kid-friendly experience.
+  \item Created intuitive tap, drag, and spatial placement interactions that let readers explore scenes, trigger character reactions, and progress the narrative in AR.
+  \item Delivered a modern twist on the classic tale, blending storytelling and play to create a memorable AR reading experience for children and parents.
+\end{entry}
+
+% ---- Education ------------------------------------------------------------
+\rsection{Education}
+\noindent
+\begin{minipage}[t]{0.3\linewidth}
+  \edu{Masters of Digital Media}{Toronto Metropolitan University}{2019\,\dash\,2020}{Toronto, Canada}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.3\linewidth}
+  \edu{Bachelor of Applied Science in Computer Engineering}{University of Toronto}{2014\,\dash\,2018}{Toronto, Canada}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.3\linewidth}
+  \edu{Certificate in Engineering Business}{University of Toronto}{}{Toronto, Canada}
+\end{minipage}\par
+
+% ---- Portfolio -------------------------------------------------------------
+\rsection{Portfolio \& Work Samples}
+\noindent
+\begin{minipage}[c]{0.86in}
+  \centering
+  {\setlength{\fboxsep}{4pt}\colorbox{qrbg}{\color{qrfg}\qrcode[height=0.74in]{https://www.moayyedian.com}}}\par\vspace{4pt}
+  {\ttfamily\fontsize{5.8}{7}\selectfont\color{faint}\caps[160]{Scan to explore}}
+\end{minipage}\hspace{0.22in}%
+\begin{minipage}[c]{\dimexpr\linewidth-0.86in-0.22in\relax}
+  {\fontsize{8.6}{11.7}\selectfont\color{body}All of the experiences mentioned above are available on my website, where you can review example videos, images, and in some cases, even interact with the experiences directly.}\par
+  \vspace{8pt}
+  {\display\fontsize{20}{22}\selectfont\href{https://www.moayyedian.com}{\color{signal}www.moayyedian.com}}%
+  {\color{signal}\hspace{8pt}\tikz[baseline=-0.5ex]{\draw[signal,line width=1pt,-stealth] (0,0) -- (0.32,0);}}
+\end{minipage}
+
+\end{document}
