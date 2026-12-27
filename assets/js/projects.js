@@ -16,7 +16,7 @@ window.PROJECTS = [
   {
     slug: 'seven-ascensions',
     title: 'The Book of Kings: Seven Ascensions',
-    client: 'Hexon Engineering Inc. · 2026',
+    client: 'Hexon Engineering Inc. · 2026–2027',
     desc: 'A spatial computing game for Meta Quest that brings the epic stories of ancient Iran’s Book of Kings into the player’s own room, across seven interconnected levels. As lead developer and creative director I build the mixed-reality interactions, spatial navigation and narrative dialogue systems, working with theatrical and linguistic consultants. Level one, The Shadow Serpent, turns the room into a moonlit marsh hunted with a mirror and a torch.',
     tags: ['Spatial computing', 'Mixed reality', 'Meta Quest'],
     filters: ['xr', 'games'],
